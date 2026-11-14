@@ -104,13 +104,43 @@ async function main() {
     currentContent = fs.readFileSync(latestJsonPath, 'utf-8');
   }
 
-  if (currentContent === newContent) {
+  if (currentContent !== newContent) {
+    fs.writeFileSync(latestJsonPath, newContent, 'utf-8');
+    console.log(`[Release Updater] Successfully updated docs/latest.json to ${tagName} (${releaseDate}).`);
+  } else {
     console.log(`[Release Updater] docs/latest.json is already up to date (${tagName}).`);
-    process.exit(0);
   }
 
-  fs.writeFileSync(latestJsonPath, newContent, 'utf-8');
-  console.log(`[Release Updater] Successfully updated docs/latest.json to ${tagName} (${releaseDate}).`);
+  updateIndexHtml(newData);
+}
+
+function updateIndexHtml(newData) {
+  const indexPath = path.resolve(__dirname, '../docs/index.html');
+  if (!fs.existsSync(indexPath)) return;
+  let html = fs.readFileSync(indexPath, 'utf-8');
+
+  // 1. Update INITIAL_RELEASE block
+  const initialReleaseRegex = /\/\* INITIAL_RELEASE_START \*\/[\s\S]*?\/\* INITIAL_RELEASE_END \*\//;
+  const initialReleaseReplacement = `/* INITIAL_RELEASE_START */\n    const INITIAL_RELEASE = ${JSON.stringify(newData, null, 2)};\n    /* INITIAL_RELEASE_END */`;
+  if (initialReleaseRegex.test(html)) {
+    html = html.replace(initialReleaseRegex, initialReleaseReplacement);
+  }
+
+  // 2. Update static hero badge version
+  html = html.replace(/(<span id="heroBadge">Qt 6 Native Multi-Platform )v[0-9.]+( Released<\/span>)/, `$1${newData.tag}$2`);
+
+  // 3. Update static platform tags
+  html = html.replace(/(<span id="winTag" class="tag-badge">)v[0-9.]+(<\/span>)/, `$1${newData.tag}$2`);
+  html = html.replace(/(<span id="linuxTag" class="tag-badge">)v[0-9.]+(<\/span>)/, `$1${newData.tag}$2`);
+
+  // 4. Update initial static download links
+  html = html.replace(/href="https:\/\/github\.com\/RinCynar\/0rhxPlayer-Desktop\/releases\/download\/v[0-9.]+\/0rhxPlayer-v[0-9.]+-windows-x64-setup\.exe"/g, `href="${newData.downloads.windows_x64_exe}"`);
+  html = html.replace(/href="https:\/\/github\.com\/RinCynar\/0rhxPlayer-Desktop\/releases\/download\/v[0-9.]+\/0rhxPlayer-v[0-9.]+-windows-x64-portable\.zip"/g, `href="${newData.downloads.windows_x64_zip}"`);
+  html = html.replace(/href="https:\/\/github\.com\/RinCynar\/0rhxPlayer-Desktop\/releases\/download\/v[0-9.]+\/0rhxPlayer-v[0-9.]+-linux-x64\.AppImage"/g, `href="${newData.downloads.linux_x64_appimage}"`);
+  html = html.replace(/href="https:\/\/github\.com\/RinCynar\/0rhxPlayer-Desktop\/releases\/download\/v[0-9.]+\/0rhxPlayer-v[0-9.]+-linux-x64-portable\.tar\.gz"/g, `href="${newData.downloads.linux_x64_tar}"`);
+
+  fs.writeFileSync(indexPath, html, 'utf-8');
+  console.log(`[Release Updater] Successfully synchronized docs/index.html to ${newData.tag}.`);
 }
 
 main().catch(err => {
