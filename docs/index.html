@@ -1155,7 +1155,7 @@
         <div class="brand-icon">
           <img src="icon.png" alt="0rhxPlayer" />
         </div>
-        <span class="brand-title">0rhxPlayer</span>
+        <span id="brandTitle" class="brand-title">0rhxPlayer</span>
       </a>
 
       <div class="nav-links">
@@ -1179,19 +1179,19 @@
 
             <div class="m3-menu-dropdown" id="langDropdown" role="menu">
               <button type="button" class="m3-menu-item" data-lang="zh" role="menuitem">
-                <span>简体中文</span>
+                <span id="langItemZh">简体中文</span>
                 <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </button>
               <button type="button" class="m3-menu-item selected" data-lang="en" role="menuitem">
-                <span>English</span>
+                <span id="langItemEn">English</span>
                 <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </button>
               <button type="button" class="m3-menu-item" data-lang="ja" role="menuitem">
-                <span>日本語</span>
+                <span id="langItemJa">日本語</span>
                 <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
@@ -1520,7 +1520,7 @@
                   <p id="vscodeCardSub">Lightweight In-Editor Extension</p>
                 </div>
               </div>
-              <span class="tag-badge">Extension</span>
+              <span id="vscodeTag" class="tag-badge">Extension</span>
             </div>
             <p class="card-desc" id="vscodeCardDesc">Status bar playback controller with sidebar library and playlists for focused coding.</p>
           </div>
@@ -1635,12 +1635,8 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p style="margin-bottom: 6px;">
-        0rhxPlayer is open source under the <a href="https://github.com/RinCynar/0rhxPlayer-Desktop/blob/main/LICENSE" target="_blank">MIT License</a>.
-      </p>
-      <p>
-        Copyright © 2026 <a href="https://github.com/RinCynar" target="_blank">RinCynar</a>. All rights reserved.
-      </p>
+      <p id="footerLicense" style="margin-bottom: 6px;">0rhxPlayer is open source under the MIT License.</p>
+      <p id="footerCopyright">Copyright © 2026 RinCynar. All rights reserved.</p>
     </div>
   </footer>
 
@@ -1750,7 +1746,16 @@
         feat2Title: "双语同步动态歌词",
         feat2Sub: "支持内嵌与外部 LRC 歌词，提供中/日双语翻译同步显示，支持平滑居中高亮。",
         feat3Title: "Material You 原生设计",
-        feat3Sub: "采用 Qt Quick 构建，遵循 Material 3 设计系统，界面流畅响应，内存开销极低。"
+        feat3Sub: "采用 Qt Quick 构建，遵循 Material 3 设计系统，界面流畅响应，内存开销极低。",
+        vscodeTag: "扩展",
+        footerLicense: "0rhxPlayer 基于 {licenseLink} 开源。",
+        footerLicenseLink: "MIT 许可协议",
+        footerCopyright: "© 2026 {owner}，版权所有。",
+        footerOwner: "RinCynar",
+        brandTitle: "0rhxPlayer",
+        langZh: "简体中文",
+        langEn: "英语",
+        langJa: "日语"
       },
       en: {
         pageTitle: "0rhxPlayer - Lightweight Local Music Player (Desktop & VSCode)",
@@ -1829,7 +1834,16 @@
         feat2Title: "Synchronized Lyrics",
         feat2Sub: "Embedded and external LRC lyric engine with bilingual synchronized scrolling, center alignment, and smooth tracking.",
         feat3Title: "Material You Aesthetics",
-        feat3Sub: "Crafted in Qt Quick following Google Material 3 guidelines with smooth animations and minimal memory footprint."
+        feat3Sub: "Crafted in Qt Quick following Google Material 3 guidelines with smooth animations and minimal memory footprint.",
+        vscodeTag: "Extension",
+        footerLicense: "0rhxPlayer is open source under the {licenseLink}.",
+        footerLicenseLink: "MIT License",
+        footerCopyright: "Copyright © 2026 {owner}. All rights reserved.",
+        footerOwner: "RinCynar",
+        brandTitle: "0rhxPlayer",
+        langZh: "Chinese",
+        langEn: "English",
+        langJa: "Japanese"
       },
       ja: {
         pageTitle: "0rhxPlayer - 軽量ローカル音楽プレーヤー (Desktop & VSCode)",
@@ -1908,7 +1922,16 @@
         feat2Title: "バイリンガル同期歌詞",
         feat2Sub: "内蔵および外部LRC歌詞に対応。日中対訳歌詞の同期表示、中央配置ハイライトが可能。",
         feat3Title: "Material You デザイン",
-        feat3Sub: "Qt Quick で構築し、Material 3 ガイドラインに準拠した滑らかなアニメーションと省メモリを実現。"
+        feat3Sub: "Qt Quick で構築し、Material 3 ガイドラインに準拠した滑らかなアニメーションと省メモリを実現。",
+        vscodeTag: "拡張",
+        footerLicense: "0rhxPlayer は {licenseLink} に基づくオープンソースです。",
+        footerLicenseLink: "MIT ライセンス",
+        footerCopyright: "Copyright © 2026 {owner}。無断転載・複製を禁じます。",
+        footerOwner: "RinCynar",
+        brandTitle: "0rhxPlayer",
+        langZh: "中国語",
+        langEn: "英語",
+        langJa: "日本語"
       }
     };
 
@@ -2231,6 +2254,22 @@
       if (document.getElementById('feat2Sub')) document.getElementById('feat2Sub').textContent = d.feat2Sub;
       if (document.getElementById('feat3Title')) document.getElementById('feat3Title').textContent = d.feat3Title;
       if (document.getElementById('feat3Sub')) document.getElementById('feat3Sub').textContent = d.feat3Sub;
+
+      // Footer, extension tag and showcase tooltip
+      if (document.getElementById('vscodeTag')) document.getElementById('vscodeTag').textContent = d.vscodeTag;
+      const licenseLinkHtml = '<a href="https://github.com/RinCynar/0rhxPlayer-Desktop/blob/main/LICENSE" target="_blank" rel="noopener">' + d.footerLicenseLink + '</a>';
+      const ownerLinkHtml = '<a href="https://github.com/RinCynar" target="_blank" rel="noopener">' + d.footerOwner + '</a>';
+      if (document.getElementById('footerLicense')) document.getElementById('footerLicense').innerHTML = d.footerLicense.replace('{licenseLink}', licenseLinkHtml);
+      if (document.getElementById('footerCopyright')) document.getElementById('footerCopyright').innerHTML = d.footerCopyright.replace('{owner}', ownerLinkHtml);
+      const showcaseLinkEl = document.getElementById('showcaseLink');
+      if (showcaseLinkEl) showcaseLinkEl.title = d.zoomHintText;
+
+      // Brand and language menu
+      if (document.getElementById('brandTitle')) document.getElementById('brandTitle').textContent = d.brandTitle;
+      if (document.getElementById('langItemZh')) document.getElementById('langItemZh').textContent = d.langZh;
+      if (document.getElementById('langItemEn')) document.getElementById('langItemEn').textContent = d.langEn;
+      if (document.getElementById('langItemJa')) document.getElementById('langItemJa').textContent = d.langJa;
+      if (document.getElementById('currentLangLabel')) document.getElementById('currentLangLabel').textContent = d['lang' + lang.charAt(0).toUpperCase() + lang.slice(1)];
 
       switchShowcase(activeShowcaseIndex);
       applyDownloadUrls();
