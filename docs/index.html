@@ -505,30 +505,120 @@
       padding: 48px 0 64px;
     }
 
-    .mirror-switch-container {
+    /* Cards Grid */
+    .m3-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(14, 21, 20, 0.4);
       display: flex;
-      flex-direction: column;
       align-items: center;
-      margin-bottom: 36px;
-      gap: 10px;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
     }
 
-    .m3-segmented-group {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px;
+    html.dark .m3-dialog-backdrop {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .m3-dialog-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .m3-dialog-surface {
+      width: 100%;
+      max-width: 420px;
       background: var(--md-sys-color-surface-container);
       border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 9999px;
+      border-radius: 28px;
+      padding: 28px 24px 20px;
+      transform: translateY(28px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
+    }
+
+    html.dark .m3-dialog-surface {
+      background: var(--md-sys-color-surface-container-high);
+    }
+
+    .m3-dialog-backdrop.open .m3-dialog-surface {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .dl-dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .dl-dialog-title {
+      font-family: var(--font-brand);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.3;
+    }
+
+    .dl-dialog-close {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dl-dialog-close:hover {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .dl-option-section {
+      margin-bottom: 20px;
+    }
+
+    .dl-option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 10px;
+    }
+
+    .dl-option-label svg {
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+    }
+
+    .dl-arch-options {
+      display: flex;
+      background: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 12px;
+      padding: 4px;
       gap: 4px;
     }
 
-    .m3-segmented-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 20px;
-      border-radius: 9999px;
+    .dl-arch-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
       border: none;
       background: transparent;
       color: var(--md-sys-color-on-surface-variant);
@@ -537,28 +627,110 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .m3-segmented-btn:hover {
+    .dl-arch-btn:hover {
       color: var(--md-sys-color-on-surface);
     }
 
-    .m3-segmented-btn.active {
+    .dl-arch-btn.active {
       background: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-primary);
+      font-weight: 700;
     }
 
-    html.dark .m3-segmented-btn.active {
-      background: var(--md-sys-color-surface-container-high);
+    html.dark .dl-arch-btn.active {
+      background: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-primary);
     }
 
-    .mirror-hint-text {
+    .dl-mirror-options {
+      display: flex;
+      flex-direction: column;
+      background: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .dl-mirror-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+      text-align: left;
+    }
+
+    .dl-mirror-option:hover {
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .dl-mirror-option.active {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-weight: 700;
+    }
+
+    .dl-mirror-option svg {
+      flex-shrink: 0;
+    }
+
+    .dl-mirror-option .check-icon {
+      margin-left: auto;
+      color: var(--md-sys-color-primary);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .dl-mirror-option.active .check-icon {
+      opacity: 1;
+    }
+
+    .dl-dialog-hint {
       font-size: 0.775rem;
       color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .dl-dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-m3-dialog-filled {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-radius: 9999px;
+      padding: 0 24px;
+      height: 40px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+    }
+
+    .btn-m3-dialog-filled:hover {
+      filter: brightness(1.08);
     }
 
     /* Cards Grid */
@@ -594,52 +766,6 @@
     .m3-card:hover {
       border-color: var(--md-sys-color-primary);
       transform: translateY(-2px);
-    }
-
-    .m3-arch-picker {
-      margin-bottom: 22px;
-    }
-
-    .m3-arch-group {
-      display: flex;
-      background: var(--md-sys-color-surface-container);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .m3-arch-btn {
-      flex: 1;
-      padding: 7px 10px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--md-sys-color-on-surface-variant);
-      font-family: inherit;
-      font-size: 0.775rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
-      text-align: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .m3-arch-btn:hover {
-      color: var(--md-sys-color-on-surface);
-    }
-
-    .m3-arch-btn.active {
-      background: var(--md-sys-color-surface-container-lowest);
-      color: var(--md-sys-color-primary);
-      font-weight: 700;
-    }
-
-    html.dark .m3-arch-btn.active {
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-primary);
     }
 
     .card-head {
@@ -1260,25 +1386,6 @@
         <p id="dlSectionSub">Choose the app or extension for your platform</p>
       </div>
 
-      <!-- Mirror Selector -->
-      <div class="mirror-switch-container">
-        <div class="m3-segmented-group">
-          <button type="button" class="m3-segmented-btn active" id="mirrorOfficialBtn" onclick="setMirror('official')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-            </svg>
-            <span id="mirrorOfficialLabel">GitHub Official</span>
-          </button>
-          <button type="button" class="m3-segmented-btn" id="mirrorProxyBtn" onclick="setMirror('proxy')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-            <span id="mirrorProxyLabel">git.rincynar.top Mirror</span>
-          </button>
-        </div>
-        <div class="mirror-hint-text" id="mirrorHint">Using GitHub direct download. Switch to mirror if downloads are slow.</div>
-      </div>
-
       <!-- Download Cards -->
       <div class="download-cards-grid">
         <!-- 1. Windows Card -->
@@ -1303,13 +1410,13 @@
             </div>
             <p class="card-desc" id="winCardDesc">Native Qt 6 client with bit-perfect WASAPI exclusive audio and 10-band equalizer.</p>
 
-            <!-- Arch Selector -->
-            <div class="m3-arch-picker">
-              <div class="m3-arch-group">
-                <button type="button" class="m3-arch-btn active" id="winArchBtnX64" onclick="setWinArch('x64')">x64 (Intel / AMD)</button>
-                <button type="button" class="m3-arch-btn" id="winArchBtnArm64" onclick="setWinArch('arm64')">ARM64</button>
-              </div>
-            </div>
+            <button type="button" class="btn-m3 btn-m3-text" onclick="openDownloadOptions('windows')" aria-haspopup="dialog">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span id="dlCustomizeBtn" class="dl-customize-label">Download Options</span>
+            </button>
           </div>
 
           <div class="card-actions">
@@ -1360,13 +1467,13 @@
             </div>
             <p class="card-desc" id="linuxCardDesc">Native Qt 6 client with standalone AppImage bundle and ALSA/PulseAudio pipeline.</p>
 
-            <!-- Arch Selector -->
-            <div class="m3-arch-picker">
-              <div class="m3-arch-group">
-                <button type="button" class="m3-arch-btn active" id="linuxArchBtnX64" onclick="setLinuxArch('x64')">x64 (Intel / AMD)</button>
-                <button type="button" class="m3-arch-btn" id="linuxArchBtnArm64" onclick="setLinuxArch('arm64')">ARM64</button>
-              </div>
-            </div>
+            <button type="button" class="btn-m3 btn-m3-text" onclick="openDownloadOptions('linux')" aria-haspopup="dialog">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span class="dl-customize-label">Download Options</span>
+            </button>
           </div>
 
           <div class="card-actions">
@@ -1416,13 +1523,6 @@
               <span class="tag-badge">Extension</span>
             </div>
             <p class="card-desc" id="vscodeCardDesc">Status bar playback controller with sidebar library and playlists for focused coding.</p>
-
-            <!-- Spacer Arch Picker to keep visual alignment -->
-            <div class="m3-arch-picker" style="visibility: hidden; pointer-events: none;" aria-hidden="true">
-              <div class="m3-arch-group">
-                <span class="m3-arch-btn">&nbsp;</span>
-              </div>
-            </div>
           </div>
 
           <div class="card-actions">
@@ -1457,6 +1557,80 @@
     </section>
 
   </main>
+
+  <!-- Download Options Dialog -->
+  <div class="m3-dialog-backdrop" id="downloadOptionsBackdrop" onclick="if (event.target === this) closeDownloadOptions()">
+    <div class="m3-dialog-surface" role="dialog" aria-modal="true" aria-labelledby="dlDialogTitle">
+      <div class="dl-dialog-head">
+        <h3 class="dl-dialog-title" id="dlDialogTitle">Download Options</h3>
+        <button type="button" class="dl-dialog-close" id="dlDialogCloseBtn" onclick="closeDownloadOptions()" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dl-option-section">
+        <div class="dl-option-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <line x1="9" y1="1" x2="9" y2="4"></line>
+            <line x1="15" y1="1" x2="15" y2="4"></line>
+            <line x1="9" y1="20" x2="9" y2="23"></line>
+            <line x1="15" y1="20" x2="15" y2="23"></line>
+            <line x1="20" y1="9" x2="23" y2="9"></line>
+            <line x1="20" y1="14" x2="23" y2="14"></line>
+            <line x1="1" y1="9" x2="4" y2="9"></line>
+            <line x1="1" y1="14" x2="4" y2="14"></line>
+          </svg>
+          <span id="dlArchLabel">Architecture</span>
+        </div>
+        <div class="dl-arch-options" id="dlArchOptions">
+          <button type="button" class="dl-arch-btn active" id="dlArchBtnX64" onclick="setDownloadArch('x64')"><span id="dlArchLabelX64">x64</span></button>
+          <button type="button" class="dl-arch-btn" id="dlArchBtnArm64" onclick="setDownloadArch('arm64')"><span id="dlArchLabelArm64">ARM64</span></button>
+        </div>
+      </div>
+
+      <div class="dl-option-section">
+        <div class="dl-option-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="dlMirrorLabel">Download Source</span>
+        </div>
+        <div class="dl-mirror-options" id="dlMirrorOptions">
+          <button type="button" class="dl-mirror-option" id="dlMirrorBtnOfficial" onclick="setMirror('official')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            <span id="dlMirrorOfficialLabel">GitHub Official</span>
+            <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="dl-mirror-option" id="dlMirrorBtnProxy" onclick="setMirror('proxy')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span id="dlMirrorProxyLabel">git.rincynar.top Mirror</span>
+            <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="dl-dialog-hint" id="dlMirrorHint"></div>
+
+      <div class="dl-dialog-actions">
+        <button type="button" class="btn-m3-dialog-filled" id="dlDoneBtn" onclick="closeDownloadOptions()">Done</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer>
@@ -1520,10 +1694,19 @@
         val4Sub: "在 Windows、Linux 与 VSCode 插件中提供统一的极简体验。",
         dlSectionTitle: "获取客户端与扩展",
         dlSectionSub: "原生支持 Windows、Linux 与 VSCode，覆盖 x64 与 ARM64 双架构",
+        dlCustomizeBtn: "下载选项",
+        dlDialogTitle: "下载选项",
+        dlPlatformWin: "Windows",
+        dlPlatformLinux: "Linux",
+        dlArchLabel: "架构",
+        dlArchX64: "x64",
+        dlArchArm64: "ARM64",
+        dlMirrorLabel: "下载源",
         mirrorOfficialLabel: "GitHub 官方源",
         mirrorProxyLabel: "git.rincynar.top 镜像源",
         mirrorHintOfficial: "当前使用 GitHub 官方源下载，若连接缓慢可切换为镜像源",
         mirrorHintProxy: "当前已启用 git.rincynar.top 镜像源加速下载",
+        dlDone: "完成",
         winCardTitle: "0rhxPlayer for Windows",
         winCardSub: "Windows 10 / 11 · x64 & ARM64",
         winCardDesc: "原生 Qt 6 构建，搭载 WASAPI 独占输出、10 段均衡器与无损音频解码。",
@@ -1590,10 +1773,19 @@
         val4Sub: "Consistent experience across Windows, Linux, and directly inside VSCode.",
         dlSectionTitle: "Get 0rhxPlayer",
         dlSectionSub: "Native for Windows, Linux, and VSCode with x64 and ARM64 support",
+        dlCustomizeBtn: "Download Options",
+        dlDialogTitle: "Download Options",
+        dlPlatformWin: "Windows",
+        dlPlatformLinux: "Linux",
+        dlArchLabel: "Architecture",
+        dlArchX64: "x64",
+        dlArchArm64: "ARM64",
+        dlMirrorLabel: "Download Source",
         mirrorOfficialLabel: "GitHub Official",
         mirrorProxyLabel: "git.rincynar.top Mirror",
         mirrorHintOfficial: "Using GitHub direct downloads. Switch to mirror if downloads are slow",
         mirrorHintProxy: "Downloads accelerated via git.rincynar.top mirror",
+        dlDone: "Done",
         winCardTitle: "0rhxPlayer for Windows",
         winCardSub: "Windows 10 / 11 · x64 & ARM64",
         winCardDesc: "Native Qt 6 desktop client with bit-perfect WASAPI exclusive audio and 10-band equalizer.",
@@ -1660,10 +1852,19 @@
         val4Sub: "Windows、Linux、そして VSCode 拡張機能で一貫した体験を提供。",
         dlSectionTitle: "ダウンロード＆リリース",
         dlSectionSub: "Windows、Linux、VSCode に対応、x64 および ARM64 ネイティブ提供",
+        dlCustomizeBtn: "ダウンロードオプション",
+        dlDialogTitle: "ダウンロードオプション",
+        dlPlatformWin: "Windows",
+        dlPlatformLinux: "Linux",
+        dlArchLabel: "アーキテクチャ",
+        dlArchX64: "x64",
+        dlArchArm64: "ARM64",
+        dlMirrorLabel: "ダウンロードソース",
         mirrorOfficialLabel: "GitHub 公式",
         mirrorProxyLabel: "git.rincynar.top ミラー",
         mirrorHintOfficial: "GitHub 公式から直接ダウンロードします。低速な場合はミラーに切り替えてください",
         mirrorHintProxy: "git.rincynar.top ミラーによるダウンロードが有効です",
+        dlDone: "完了",
         winCardTitle: "0rhxPlayer for Windows",
         winCardSub: "Windows 10 / 11 · x64 & ARM64",
         winCardDesc: "Qt 6 ネイティブ構築、WASAPI 排他出力、10バンドイコライザー、可逆音声再生に対応。",
@@ -1717,6 +1918,7 @@
     let currentMirror = localStorage.getItem('0rhx_download_mirror') || 'official';
     let currentWinArch = 'x64';
     let currentLinuxArch = 'x64';
+    let currentDlPlatform = 'windows';
     let releaseData = typeof INITIAL_RELEASE !== 'undefined' ? INITIAL_RELEASE : null;
 
     function toMirrorUrl(url) {
@@ -1730,8 +1932,8 @@
 
     function setWinArch(arch) {
       currentWinArch = arch;
-      const x64 = document.getElementById('winArchBtnX64');
-      const arm = document.getElementById('winArchBtnArm64');
+      const x64 = document.getElementById('dlArchBtnX64');
+      const arm = document.getElementById('dlArchBtnArm64');
       if (x64) x64.classList.toggle('active', arch === 'x64');
       if (arm) arm.classList.toggle('active', arch === 'arm64');
       applyDownloadUrls();
@@ -1740,13 +1942,55 @@
 
     function setLinuxArch(arch) {
       currentLinuxArch = arch;
-      const x64 = document.getElementById('linuxArchBtnX64');
-      const arm = document.getElementById('linuxArchBtnArm64');
+      const x64 = document.getElementById('dlArchBtnX64');
+      const arm = document.getElementById('dlArchBtnArm64');
       if (x64) x64.classList.toggle('active', arch === 'x64');
       if (arm) arm.classList.toggle('active', arch === 'arm64');
       applyDownloadUrls();
     }
     window.setLinuxArch = setLinuxArch;
+
+    // ========================
+    // Download Options Dialog
+    // ========================
+    function setDownloadArch(arch) {
+      if (currentDlPlatform === 'linux') {
+        setLinuxArch(arch);
+      } else {
+        setWinArch(arch);
+      }
+    }
+    window.setDownloadArch = setDownloadArch;
+
+    function setDownloadDialogTitle() {
+      const titleEl = document.getElementById('dlDialogTitle');
+      if (!titleEl) return;
+      const d = I18N[currentLang] || I18N.en;
+      titleEl.textContent = d.dlDialogTitle + ' - ' + ((currentDlPlatform === 'linux') ? d.dlPlatformLinux : d.dlPlatformWin);
+    }
+
+    function openDownloadOptions(platform) {
+      const backdrop = document.getElementById('downloadOptionsBackdrop');
+      if (!backdrop) return;
+      currentDlPlatform = (platform === 'linux') ? 'linux' : 'windows';
+      const winArch = (currentDlPlatform === 'windows') ? currentWinArch : currentLinuxArch;
+      const d = I18N[currentLang] || I18N.en;
+      setDownloadDialogTitle();
+      const archBtnX64 = document.getElementById('dlArchBtnX64');
+      const archBtnArm64 = document.getElementById('dlArchBtnArm64');
+      if (archBtnX64) archBtnX64.classList.toggle('active', winArch === 'x64');
+      if (archBtnArm64) archBtnArm64.classList.toggle('active', winArch === 'arm64');
+      const hintEl = document.getElementById('dlMirrorHint');
+      if (hintEl) hintEl.textContent = (currentMirror === 'proxy') ? d.mirrorHintProxy : d.mirrorHintOfficial;
+      backdrop.classList.add('open');
+    }
+    window.openDownloadOptions = openDownloadOptions;
+
+    function closeDownloadOptions() {
+      const backdrop = document.getElementById('downloadOptionsBackdrop');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+    window.closeDownloadOptions = closeDownloadOptions;
 
     function applyDownloadUrls() {
       const isProxy = currentMirror === 'proxy';
@@ -1792,9 +2036,9 @@
       const vscodeVsixBtn = document.getElementById('vscodeVsixBtn');
       if (vscodeVsixBtn) vscodeVsixBtn.href = toMirrorUrl(vsixBase);
 
-      const officialBtn = document.getElementById('mirrorOfficialBtn');
-      const proxyBtn = document.getElementById('mirrorProxyBtn');
-      const hintEl = document.getElementById('mirrorHint');
+      const officialBtn = document.getElementById('dlMirrorBtnOfficial');
+      const proxyBtn = document.getElementById('dlMirrorBtnProxy');
+      const hintEl = document.getElementById('dlMirrorHint');
 
       if (officialBtn) officialBtn.classList.toggle('active', !isProxy);
       if (proxyBtn) proxyBtn.classList.toggle('active', isProxy);
@@ -1934,8 +2178,16 @@
 
       if (document.getElementById('dlSectionTitle')) document.getElementById('dlSectionTitle').textContent = d.dlSectionTitle;
       if (document.getElementById('dlSectionSub')) document.getElementById('dlSectionSub').textContent = d.dlSectionSub;
-      if (document.getElementById('mirrorOfficialLabel')) document.getElementById('mirrorOfficialLabel').textContent = d.mirrorOfficialLabel;
-      if (document.getElementById('mirrorProxyLabel')) document.getElementById('mirrorProxyLabel').textContent = d.mirrorProxyLabel;
+      if (document.getElementById('dlCustomizeBtn')) document.getElementById('dlCustomizeBtn').textContent = d.dlCustomizeBtn;
+      document.querySelectorAll('.dl-customize-label').forEach((el) => { el.textContent = d.dlCustomizeBtn; });
+      if (document.getElementById('dlDialogTitle')) setDownloadDialogTitle();
+      if (document.getElementById('dlArchLabel')) document.getElementById('dlArchLabel').textContent = d.dlArchLabel;
+      if (document.getElementById('dlArchLabelX64')) document.getElementById('dlArchLabelX64').textContent = d.dlArchX64;
+      if (document.getElementById('dlArchLabelArm64')) document.getElementById('dlArchLabelArm64').textContent = d.dlArchArm64;
+      if (document.getElementById('dlMirrorLabel')) document.getElementById('dlMirrorLabel').textContent = d.dlMirrorLabel;
+      if (document.getElementById('dlMirrorOfficialLabel')) document.getElementById('dlMirrorOfficialLabel').textContent = d.mirrorOfficialLabel;
+      if (document.getElementById('dlMirrorProxyLabel')) document.getElementById('dlMirrorProxyLabel').textContent = d.mirrorProxyLabel;
+      if (document.getElementById('dlDoneBtn')) document.getElementById('dlDoneBtn').textContent = d.dlDone;
 
       // Windows Card
       if (document.getElementById('winCardTitle')) document.getElementById('winCardTitle').textContent = d.winCardTitle;
@@ -2016,6 +2268,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         toggleLangMenu(false);
+        closeDownloadOptions();
       }
     });
 
