@@ -9,6 +9,7 @@
         var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
           document.documentElement.classList.add('dark');
+          document.documentElement.style.backgroundColor = '#0E1514';
         }
 
         var savedLang = localStorage.getItem('0rhx_lang');
@@ -150,8 +151,6 @@
       right: 0;
       height: 72px;
       background: var(--header-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       z-index: 100;
       border-bottom: 1px solid var(--md-sys-color-outline-variant);
       transition: background 0.25s ease, border-color 0.25s ease;
